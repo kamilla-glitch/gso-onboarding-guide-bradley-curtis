@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSO Onboarding Guide — Onboarding Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sq-black:   #0a0a0a;
+      --sq-dark:    #1a1a1a;
+      --sq-mid:     #4a4a4a;
+      --sq-muted:   #767676;
+      --sq-border:  #e8e8e8;
+      --sq-bg:      #f5f5f5;
+      --sq-white:   #ffffff;
+      --sq-green:   #00CC65;
+      --sq-green-d: #009e4f;
+      --sq-green-lt:#e6f9f0;
+      --sq-teal:    #00b4a0;
+      --sq-blue:    #006aff;
+      --sq-blue-lt: #eaf0ff;
+      --sq-yellow:  #F6A623;
+      --sq-yellow-lt:#fff8ec;
+      --sq-purple:  #7c3aed;
+      --sq-purple-lt:#f3f0ff;
+    }
+    html, body { height: 100%; overflow: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--sq-bg);
+      color: var(--sq-dark);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 60px;
+      background: var(--sq-black);
+      display: flex; align-items: center;
+      padding: 0 28px; gap: 14px; z-index: 100;
+    }
+    .sq-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .sq-logo-mark {
+      width: 30px; height: 30px;
+      background: var(--sq-green); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sq-logo-mark svg { width: 18px; height: 18px; fill: var(--sq-black); }
+    .topbar-wordmark { font-size: 15px; font-weight: 700; color: var(--sq-white); letter-spacing: -0.2px; }
+    .topbar-divider { width: 1px; height: 18px; background: rgba(255,255,255,0.15); }
+    .topbar-sub { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .progress-label { font-size: 12px; color: rgba(255,255,255,0.45); }
+    .progress-track { width: 110px; height: 3px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--sq-green); border-radius: 99px; transition: width 0.4s ease; width: 0%; }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      position: fixed;
+      top: 106px; left: 0; right: 0; bottom: 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 248px; flex-shrink: 0;
+      height: 100%; overflow-y: auto;
+      background: var(--sq-white);
+      border-right: 1px solid var(--sq-border);
+      padding: 24px 0 60px;
+    }
+
+    /* ── PANELS ── */
+    .week-section { display: none; }
+    .week-section.panel-active { display: block; }
+    .sidebar-group-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--sq-muted);
+      padding: 0 20px; margin-top: 24px; margin-bottom: 5px;
+    }
+    .sidebar-group-label:first-child { margin-top: 0; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 20px;
+      font-size: 13px; font-weight: 500; color: var(--sq-muted);
+      text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all 0.12s; cursor: pointer;
+    }
+    .sidebar-link:hover { color: var(--sq-dark); background: var(--sq-bg); }
+    .sidebar-link.active { color: var(--sq-black); border-left-color: var(--sq-green); background: var(--sq-green-lt); font-weight: 600; }
+    .sidebar-week-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .sidebar-link .done-tick { margin-left: auto; width: 14px; height: 14px; color: var(--sq-green); display: none; flex-shrink: 0; }
+    .sidebar-link.week-done .done-tick { display: block; }
+    .sidebar-sub-link {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 20px 5px 34px;
+      font-size: 12px; color: var(--sq-muted); text-decoration: none;
+      border-left: 3px solid transparent; transition: all 0.12s;
+    }
+    .sidebar-sub-link:hover { color: var(--sq-dark); }
+    .sidebar-sub-link.active { color: var(--sq-green-d); font-weight: 600; }
+
+    /* ── MAIN ── */
+    .main { flex: 1; overflow-y: auto; height: 100%; padding: 48px 60px 80px; max-width: 900px; }
+
+    /* ── HERO ── */
+    .hero { margin-bottom: 60px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--sq-green-d); background: var(--sq-green-lt);
+      border: 1px solid #b3edce; padding: 4px 12px; border-radius: 99px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 38px; font-weight: 800; color: var(--sq-black); letter-spacing: -1px; line-height: 1.18; margin-bottom: 14px; }
+    .hero h1 span { color: var(--sq-green-d); }
+    .hero-desc { font-size: 16px; color: var(--sq-mid); max-width: 540px; line-height: 1.7; margin-bottom: 32px; }
+    .timeline-strip { display: grid; grid-template-columns: repeat(5, 1fr); border: 1.5px solid var(--sq-border); border-radius: 12px; overflow: hidden; background: var(--sq-white); }
+    .tl-cell { padding: 16px 12px 14px; border-right: 1px solid var(--sq-border); text-align: center; cursor: pointer; transition: background 0.12s; }
+    .tl-cell:last-child { border-right: none; }
+    .tl-cell:hover { background: var(--sq-bg); }
+    .tl-num { display: block; font-size: 22px; font-weight: 800; color: var(--sq-black); letter-spacing: -0.5px; margin-bottom: 2px; }
+    .tl-label { font-size: 11px; font-weight: 600; color: var(--sq-muted); letter-spacing: 0.04em; }
+    .tl-bar { height: 3px; border-radius: 2px; margin: 10px auto 0; width: 32px; }
+    .tl1 .tl-bar { background: #00CC65; }
+    .tl2 .tl-bar { background: #7c3aed; }
+    .tl3 .tl-bar { background: #00b4a0; }
+    .tl4 .tl-bar { background: #F6A623; }
+    .tl5 .tl-bar { background: #006aff; }
+
+    /* ── WEEK SECTION ── */
+    .week-section { scroll-margin-top: 130px; margin-bottom: 72px; }
+    .section-header {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 32px; padding-bottom: 24px;
+      border-bottom: 1.5px solid var(--sq-border);
+    }
+    .week-num-block {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; color: var(--sq-white);
+      flex-shrink: 0; letter-spacing: -0.3px;
+    }
+    .w1 .week-num-block { background: #00CC65; }
+    .w2 .week-num-block { background: #7c3aed; }
+    .w3 .week-num-block { background: #00b4a0; }
+    .w4 .week-num-block { background: #F6A623; }
+    .w5 .week-num-block { background: #006aff; }
+    .w6 .week-num-block { background: #e11d48; }
+    .section-header-text h2 { font-size: 22px; font-weight: 800; color: var(--sq-black); letter-spacing: -0.4px; margin-bottom: 4px; }
+    .section-header-text p { font-size: 13.5px; color: var(--sq-muted); }
+
+    /* ── BLOCK LABEL ── */
+    .block-label {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--sq-muted); margin: 32px 0 12px;
+      display: flex; align-items: center; gap: 10px; scroll-margin-top: 130px;
+    }
+    .block-label::after { content: ''; flex: 1; height: 1px; background: var(--sq-border); }
+
+    /* ── CARD ── */
+    .card { background: var(--sq-white); border: 1.5px solid var(--sq-border); border-radius: 10px; padding: 20px 22px; margin-bottom: 12px; }
+    .card h4 { font-size: 14px; font-weight: 700; color: var(--sq-black); margin-bottom: 7px; }
+    .card p { font-size: 14px; color: var(--sq-mid); line-height: 1.65; }
+    .card p + p { margin-top: 8px; }
+    .card ul { padding-left: 16px; margin-top: 7px; }
+    .card ul li { font-size: 14px; color: var(--sq-mid); margin-bottom: 5px; line-height: 1.55; }
+    .card ul li strong { color: var(--sq-dark); font-weight: 600; }
+    .card ul li ul { margin-top: 4px; }
+    .card ul li ul li { font-size: 13px; }
+    .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ── INTRO CALLOUT ── */
+    .intro-callout {
+      background: var(--sq-black); color: var(--sq-white);
+      border-radius: 12px; padding: 24px 28px; margin-bottom: 28px;
+    }
+    .intro-callout p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.82); }
+    .intro-callout a { color: var(--sq-green); text-decoration: none; font-weight: 600; }
+    .intro-callout a:hover { text-decoration: underline; }
+
+    /* ── CALLOUT BOXES ── */
+    .callout {
+      display: flex; gap: 12px; padding: 14px 18px; border-radius: 8px;
+      margin-bottom: 16px; font-size: 13.5px; line-height: 1.55;
+    }
+    .callout.green { background: var(--sq-green-lt); border-left: 3px solid var(--sq-green); color: #095c2e; }
+    .callout.blue  { background: var(--sq-blue-lt); border-left: 3px solid var(--sq-blue); color: #003d99; }
+    .callout.yellow{ background: var(--sq-yellow-lt); border-left: 3px solid var(--sq-yellow); color: #7a4f00; }
+    .callout.purple{ background: var(--sq-purple-lt); border-left: 3px solid var(--sq-purple); color: #4b1fa8; }
+    .callout-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+    .callout a { font-weight: 600; }
+    .callout.green a { color: #065f30; }
+    .callout.blue a { color: var(--sq-blue); }
+    .callout.yellow a { color: #7a4f00; }
+
+    /* ── LINK CHIPS ── */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; font-weight: 600;
+      color: var(--sq-dark); background: var(--sq-bg);
+      border: 1.5px solid var(--sq-border);
+      padding: 5px 12px; border-radius: 99px;
+      text-decoration: none; transition: all 0.12s;
+    }
+    .chip:hover { background: var(--sq-black); color: var(--sq-white); border-color: var(--sq-black); }
+    .chip.green { background: var(--sq-green-lt); border-color: #b3edce; color: var(--sq-green-d); }
+    .chip.green:hover { background: var(--sq-green-d); color: white; border-color: var(--sq-green-d); }
+
+    /* ── SLACK CHANNELS ── */
+    .channel-group { margin-bottom: 20px; }
+    .channel-group-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--sq-muted); margin-bottom: 8px;
+    }
+    .channel-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .channel-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12.5px; font-weight: 600; font-family: 'SF Mono', monospace;
+      color: var(--sq-dark); background: var(--sq-bg);
+      border: 1.5px solid var(--sq-border);
+      padding: 4px 10px; border-radius: 6px;
+      text-decoration: none; transition: all 0.12s; cursor: default;
+    }
+    .channel-tag span { color: var(--sq-muted); font-weight: 400; }
+
+    /* ── TOOL CARD ── */
+    .tool-card {
+      background: var(--sq-white); border: 1.5px solid var(--sq-border);
+      border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+    }
+    .tool-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--sq-border);
+      background: var(--sq-bg);
+    }
+    .tool-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .tool-card-head h4 { font-size: 14px; font-weight: 700; color: var(--sq-black); }
+    .tool-card-head .tool-go {
+      margin-left: auto;
+      font-size: 11.5px; font-weight: 700; color: var(--sq-green-d);
+      background: var(--sq-green-lt); border: 1px solid #b3edce;
+      padding: 3px 10px; border-radius: 99px; text-decoration: none;
+      white-space: nowrap;
+    }
+    .tool-card-head .tool-go:hover { background: var(--sq-green-d); color: white; border-color: var(--sq-green-d); }
+    .tool-card-body { padding: 16px 20px; }
+    .tool-card-body p { font-size: 13.5px; color: var(--sq-mid); line-height: 1.65; }
+    .tool-card-body p + p { margin-top: 8px; }
+    .tool-card-body ul { padding-left: 16px; margin-top: 8px; }
+    .tool-card-body ul li { font-size: 13.5px; color: var(--sq-mid); margin-bottom: 5px; line-height: 1.5; }
+    .tool-card-body ul li strong { color: var(--sq-dark); font-weight: 600; }
+    .tool-card-body ul li ul { margin-top: 4px; }
+    .tool-card-body a { color: var(--sq-blue); text-decoration: none; font-weight: 500; }
+    .tool-card-body a:hover { text-decoration: underline; }
+
+    /* ── DASHBOARD LIST ── */
+    .dashboard-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .dashboard-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; background: var(--sq-bg);
+      border: 1px solid var(--sq-border); border-radius: 7px;
+      text-decoration: none; font-size: 13px; color: var(--sq-dark); font-weight: 500;
+      transition: all 0.12s;
+    }
+    .dashboard-item:hover { background: var(--sq-black); color: white; border-color: var(--sq-black); }
+    .dashboard-item .di-icon { font-size: 14px; flex-shrink: 0; }
+
+    /* ── INLINE LINK ── */
+    a.il { color: var(--sq-blue); text-decoration: none; font-weight: 500; }
+    a.il:hover { text-decoration: underline; }
+    a.go { color: var(--sq-green-d); font-weight: 700; text-decoration: none; font-family: 'SF Mono', monospace; font-size: 0.92em; }
+    a.go:hover { text-decoration: underline; }
+
+    /* ── CHECKLIST ── */
+    .checklist-wrap { background: var(--sq-white); border: 1.5px solid var(--sq-border); border-radius: 12px; overflow: hidden; }
+    .checklist-head {
+      display: flex; align-items: center; padding: 14px 20px;
+      background: var(--sq-black); font-size: 13px; font-weight: 700; color: var(--sq-white); letter-spacing: 0.01em;
+    }
+    .checklist-head .count-badge {
+      margin-left: auto; font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 99px;
+      background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7);
+    }
+    .checklist-row {
+      display: flex; align-items: flex-start; gap: 13px;
+      padding: 14px 20px; border-bottom: 1px solid var(--sq-border);
+      cursor: pointer; transition: background 0.1s;
+      -webkit-user-select: none; user-select: none;
+    }
+    .checklist-row:last-child { border-bottom: none; }
+    .checklist-row:hover { background: #fafafa; }
+    .checklist-row.checked { opacity: 0.5; }
+    .checklist-row.checked .row-title { text-decoration: line-through; color: var(--sq-muted); }
+    .cb-box {
+      width: 20px; height: 20px; border: 2px solid var(--sq-border);
+      border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; background: var(--sq-white);
+    }
+    .checklist-row.checked .cb-box { background: var(--sq-green); border-color: var(--sq-green); }
+    .cb-box svg { width: 11px; height: 11px; stroke: white; fill: none; stroke-width: 2.5; display: none; }
+    .checklist-row.checked .cb-box svg { display: block; }
+    .row-title { font-size: 14px; color: var(--sq-dark); font-weight: 500; line-height: 1.45; }
+    .row-sub { font-size: 12.5px; color: var(--sq-muted); margin-top: 3px; }
+
+    /* ── GOAL STRIP ── */
+    .goal-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .goal-cell { background: var(--sq-black); color: var(--sq-white); border-radius: 10px; padding: 18px 20px; }
+    .goal-cell .goal-period { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sq-green); margin-bottom: 6px; }
+    .goal-cell p { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+
+    /* ── MILESTONE CARD ── */
+    .milestone-card { border-radius: 12px; padding: 22px 24px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 16px; }
+    .w1 .milestone-card { background: #f0fdf6; border: 1.5px solid #b3edce; }
+    .w2 .milestone-card { background: #f6f2ff; border: 1.5px solid #d8c7ff; }
+    .w3 .milestone-card { background: #f0fdfa; border: 1.5px solid #b3e8e2; }
+    .w4 .milestone-card { background: #fffbf0; border: 1.5px solid #fde3a0; }
+    .w5 .milestone-card { background: #f0f6ff; border: 1.5px solid #b3cdff; }
+    .milestone-icon { font-size: 28px; flex-shrink: 0; }
+    .milestone-card h4 { font-size: 15px; font-weight: 700; color: var(--sq-black); margin-bottom: 5px; }
+    .milestone-card p { font-size: 14px; color: var(--sq-mid); line-height: 1.6; }
+
+    /* ── WEEK TAB BAR ── */
+    .weekbar {
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      height: 46px;
+      background: var(--sq-white);
+      border-bottom: 1px solid var(--sq-border);
+      display: flex;
+      align-items: stretch;
+      z-index: 99;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .weekbar::-webkit-scrollbar { display: none; }
+    .weekbar-tab {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sq-muted);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      border-top: 3px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .weekbar-tab:hover { color: var(--sq-dark); background: var(--sq-bg); }
+    .weekbar-tab.active { color: var(--sq-black); }
+    .weekbar-tab.t1.active { border-bottom-color: #00CC65; }
+    .weekbar-tab.t2.active { border-bottom-color: #7c3aed; }
+    .weekbar-tab.t3.active { border-bottom-color: #00b4a0; }
+    .weekbar-tab.t4.active { border-bottom-color: #F6A623; }
+    .weekbar-tab.t5.active { border-bottom-color: #006aff; }
+    .weekbar-tab.t0.active { border-bottom-color: var(--sq-green); }
+    .weekbar-tab.t6.active { border-bottom-color: #e11d48; }
+    .wb-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .wb-done-tick {
+      width: 13px; height: 13px;
+      color: var(--sq-green);
+      display: none;
+      flex-shrink: 0;
+    }
+    .weekbar-tab.week-done .wb-done-tick { display: block; }
+    .weekbar-tab.week-done .wb-dot { display: none; }
+    .weekbar-divider {
+      width: 1px;
+      background: var(--sq-border);
+      margin: 10px 0;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { padding: 32px 20px 60px; }
+      .card-grid-2, .goal-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<header class="topbar">
+  <a class="sq-logo" href="#">
+    <div class="sq-logo-mark">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8.5" height="8.5" rx="1.5"/><rect x="12.5" y="3" width="8.5" height="8.5" rx="1.5"/><rect x="3" y="12.5" width="8.5" height="8.5" rx="1.5"/><rect x="12.5" y="12.5" width="8.5" height="8.5" rx="1.5"/></svg>
+    </div>
+    <span class="topbar-wordmark">Square</span>
+  </a>
+  <div class="topbar-divider"></div>
+  <span class="topbar-sub">GSO Onboarding Guide</span>
+  <div class="topbar-right">
+    <span class="progress-label" id="progress-label">0 of 24 complete</span>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</header>
+
+<!-- ── WEEK TAB BAR ── -->
+<nav class="weekbar" id="weekbar">
+  <a class="weekbar-tab t0 active" href="#overview">
+    <span class="wb-dot" style="background:#e0e0e0;"></span>
+    <svg class="wb-done-tick" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+    Overview
+  </a>
+  <div class="weekbar-divider"></div>
+  <a class="weekbar-tab t1" href="#week1" data-week="1">
+    <span class="wb-dot" style="background:#00CC65;"></span>
+    <svg class="wb-done-tick" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+    W1 — GSO &amp; Square
+  </a>
+  <a class="weekbar-tab t2" href="#week2" data-week="2">
+    <span class="wb-dot" style="background:#7c3aed;"></span>
+    <svg class="wb-done-tick" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+    W2 — Partners
+  </a>
+  <a class="weekbar-tab t3" href="#week3" data-week="3">
+    <span class="wb-dot" style="background:#00b4a0;"></span>
+    <svg class="wb-done-tick" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+    W3 — Bootcamp
+  </a>
+  <a class="weekbar-tab t4" href="#week4" data-week="4">
+    <span class="wb-dot" style="background:#F6A623;"></span>
+    <svg class="wb-done-tick" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+    W4/5 — Post Bootcamp
+  </a>
+  <a class="weekbar-tab t6" href="#week6" data-week="6">
+    <span class="wb-dot" style="background:#e11d48;"></span>
+    <svg class="wb-done-tick" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+    W6–10 — Premium DSRs
+  </a>
+</nav>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar">
+    <div class="sb-group" data-for="overview">
+      <div class="sidebar-group-label">Welcome</div>
+      <div style="padding:12px 20px 0;font-size:13px;color:var(--sq-muted);line-height:1.6;">Bradley's 5-week onboarding guide. Select a week tab above to get started.</div>
+    </div>
+    <div class="sb-group" data-for="week1" style="display:none">
+      <div class="sidebar-group-label">Week 1 — GSO &amp; Square</div>
+      <a class="sidebar-sub-link" href="#w1-playbook">📖 GSO Playbook</a>
+      <a class="sidebar-sub-link" href="#w1-comms">💬 Communication Channels</a>
+      <a class="sidebar-sub-link" href="#w1-meetings">📅 Recurring Meetings</a>
+      <a class="sidebar-sub-link" href="#w1-team">👥 Meet Your Team</a>
+      <a class="sidebar-sub-link" href="#w1-tooling">🛠️ GSO Tooling</a>
+      <a class="sidebar-sub-link" href="#week1-checkpoint">✅ Week 1 Checkpoint</a>
+      <div class="sidebar-group-label" style="margin-top:20px;">Quick Access</div>
+      <a class="sidebar-sub-link" href="http://go/gsoplaybook" target="_blank">🔗 go/gsoplaybook</a>
+      <a class="sidebar-sub-link" href="http://go/salesforce" target="_blank">🔗 go/salesforce</a>
+      <a class="sidebar-sub-link" href="http://go/looker" target="_blank">🔗 go/looker</a>
+      <a class="sidebar-sub-link" href="http://go/chatgpt" target="_blank">🔗 go/chatgpt</a>
+      <a class="sidebar-sub-link" href="http://go/getgoose" target="_blank">🔗 go/getgoose</a>
+    </div>
+    <div class="sb-group" data-for="week2" style="display:none">
+      <div class="sidebar-group-label">Week 2 — Cross-Functional Partners</div>
+      <a class="sidebar-sub-link" href="#w2-stakeholders">🤝 Working with Stakeholders</a>
+      <a class="sidebar-sub-link" href="#w2-bpo">🏢 BPO</a>
+      <a class="sidebar-sub-link" href="#w2-3p">🔧 3P Onsite Partners</a>
+      <a class="sidebar-sub-link" href="#w2-samps">💡 SAMPS</a>
+      <a class="sidebar-sub-link" href="#w2-sam">📊 SAM</a>
+      <a class="sidebar-sub-link" href="#week2-checkpoint">✅ Week 2 Checkpoint</a>
+    </div>
+    <div class="sb-group" data-for="week3" style="display:none">
+      <div class="sidebar-group-label">Week 3 — Bootcamp</div>
+      <a class="sidebar-sub-link" href="#w3-agenda">📋 Bootcamp Agenda</a>
+      <a class="sidebar-sub-link" href="#week3-checkpoint">✅ Week 3 Checkpoint</a>
+    </div>
+    <div class="sb-group" data-for="week4" style="display:none">
+      <div class="sidebar-group-label">Week 4 — Products</div>
+      <a class="sidebar-sub-link" href="#w4-products">📚 Product Knowledge</a>
+      <a class="sidebar-sub-link" href="#w4-restaurants">🍽️ Restaurants</a>
+      <a class="sidebar-sub-link" href="#w4-retail">🛍️ Retail</a>
+      <a class="sidebar-sub-link" href="#w4-services">💇 Services</a>
+      <a class="sidebar-sub-link" href="#w4-ecommerce">🌐 Ecommerce</a>
+      <a class="sidebar-sub-link" href="#w4-staff">👥 Staff</a>
+      <a class="sidebar-sub-link" href="#w4-engagement">💚 Customer Engagement</a>
+      <a class="sidebar-sub-link" href="#w4-feedback">📢 Product Feedback</a>
+      <a class="sidebar-sub-link" href="#week4-checkpoint">✅ Week 4 Checkpoint</a>
+    </div>
+    <div class="sb-group" data-for="week6" style="display:none">
+      <div class="sidebar-group-label">Weeks 6–10 — Premium DSRs</div>
+      <a class="sidebar-sub-link" href="#w6-intro">🚀 Overview</a>
+      <a class="sidebar-sub-link" href="#w6-workflow">📋 End-to-End Workflow</a>
+      <a class="sidebar-sub-link" href="#week6-checkpoint">✅ Week 6 Checkpoint</a>
+    </div>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- OVERVIEW / HERO -->
+    <section id="overview" class="week-section">
+      <div class="hero">
+        <div class="hero-eyebrow">🎉 Starting 20 April 2026</div>
+        <h1>Hi Bradley, Welcome to the<br><span>APAC Global Seller Onboarding Team</span></h1>
+        <p class="hero-desc">Your 5-week roadmap to becoming a confident Onboarding Specialist at Square. Work through each section, check off milestones, and track your progress as you go.</p>
+        <div class="timeline-strip">
+          <div class="tl-cell tl1" onclick="activatePanel('week1')">
+            <span class="tl-num">1</span><span class="tl-label">Welcome</span><div class="tl-bar"></div>
+          </div>
+          <div class="tl-cell tl2" onclick="activatePanel('week2')">
+            <span class="tl-num">2</span><span class="tl-label">Processes</span><div class="tl-bar"></div>
+          </div>
+          <div class="tl-cell tl3" onclick="activatePanel('week3')">
+            <span class="tl-num">3</span><span class="tl-label">Products</span><div class="tl-bar"></div>
+          </div>
+          <div class="tl-cell tl4" onclick="activatePanel('week4')">
+            <span class="tl-num">4</span><span class="tl-label">Partners</span><div class="tl-bar"></div>
+          </div>
+          <div class="tl-cell tl5" onclick="activatePanel('week5')">
+            <span class="tl-num">5</span><span class="tl-label">Escalations</span><div class="tl-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HOW TO NAVIGATE ── -->
+      <div style="margin-top:40px;margin-bottom:8px;">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--sq-muted);display:flex;align-items:center;gap:10px;margin-bottom:16px;">How to use this guide<span style="flex:1;height:1px;background:var(--sq-border);display:block;"></span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+          <div style="background:var(--sq-white);border:1.5px solid var(--sq-border);border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:9px;background:#0a0a0a;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📑</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--sq-black);margin-bottom:5px;">Week tabs at the top</div>
+              <div style="font-size:13px;color:var(--sq-mid);line-height:1.55;">Use the week tabs in the grey bar below the Square logo to jump between weeks. Each week lives in its own panel — click a tab to load that week's content.</div>
+            </div>
+          </div>
+
+          <div style="background:var(--sq-white);border:1.5px solid var(--sq-border);border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:9px;background:#eaf0ff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🗂️</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--sq-black);margin-bottom:5px;">Sidebar navigation</div>
+              <div style="font-size:13px;color:var(--sq-mid);line-height:1.55;">The left sidebar updates when you switch weeks, showing quick-jump links to each section within that week. Click any link to scroll directly to that topic.</div>
+            </div>
+          </div>
+
+          <div style="background:var(--sq-white);border:1.5px solid var(--sq-border);border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--sq-green-lt);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">✅</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--sq-black);margin-bottom:5px;">Tick off your milestones</div>
+              <div style="font-size:13px;color:var(--sq-mid);line-height:1.55;">Each week has an end-of-week checkpoint. Click any row to mark it done — your progress is saved automatically in your browser and will still be there next time you open the guide.</div>
+            </div>
+          </div>
+
+          <div style="background:var(--sq-white);border:1.5px solid var(--sq-border);border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:9px;background:var(--sq-yellow-lt);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🔗</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--sq-black);margin-bottom:5px;">Links open in new tabs</div>
+              <div style="font-size:13px;color:var(--sq-mid);line-height:1.55;">All resource links — go/ shortcuts, Looker dashboards, training docs, and Slack channels — open in a new browser tab so you never lose your place in the guide.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:16px;background:var(--sq-black);border-radius:10px;padding:18px 24px;display:flex;gap:16px;align-items:center;">
+          <div style="font-size:22px;flex-shrink:0;">💡</div>
+          <div style="font-size:13.5px;color:rgba(255,255,255,0.8);line-height:1.6;">
+            <strong style="color:#fff;">Tip:</strong> Start with <strong style="color:#00CC65;">Week 1</strong> and work through it day by day. Your Sidekick <strong style="color:#00CC65;">Kristian Bojsen-Moller</strong> is your first port of call for any questions — reach out to him on Slack anytime.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- ─── WEEK 1 ─── -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="week1" class="week-section w1">
+      <div class="section-header">
+        <div class="week-num-block">W1</div>
+        <div class="section-header-text">
+          <h2>Welcome to GSO &amp; New to Square</h2>
+          <p>Setup, systems access, team orientation &amp; tools</p>
+        </div>
+      </div>
+
+      <!-- INTRO -->
+      <div class="intro-callout">
+        <p>Please spend your first week at Square getting set up with your new laptop, gaining access to all required systems, and familiarising yourself with Square and Block as a business. At the same time, please spend time familiarising yourself with the GSO team mission, structure, goals, and resources. Get to know the basics of being a new employee at Square, as a GSO rep, and get to know your team and your Sidekick, <strong style="color:#00CC65;">Kristian Bojsen-Moller</strong>.</p>
+        <p style="margin-top:12px;">Your Sidekick is your go-to person for questions, guidance, and support as you find your feet. Kristian is there to help you navigate the team, the tools, and the day-to-day — don't hesitate to lean on him early and often.</p>
+        <p style="margin-top:12px;">Throughout your onboarding guide we will refer you to the <a href="http://go/gsoplaybook" target="_blank">GSO Playbook (go/gsoplaybook)</a> — this is your source of truth for anything you need to know as a new Onboarding Specialist. Please bookmark this for future reference. It will be updated continuously.</p>
+      </div>
+
+      <!-- ── PLAYBOOK ── -->
+      <div id="w1-playbook" class="block-label">Global Seller Onboarding Playbook</div>
+      <div class="callout blue">
+        <span class="callout-icon">📖</span>
+        <span>Please read through the following sections in the <a href="http://go/gsoplaybook" target="_blank" class="il">Global Seller Onboarding Playbook</a> during Week 1.</span>
+      </div>
+      <div class="card">
+        <div class="chip-row">
+          <a class="chip green" href="http://go/gsoplaybook" target="_blank">🎉 Welcome to GSO!</a>
+          <a class="chip green" href="http://go/gsoplaybook" target="_blank">💬 Team Communication Channels</a>
+          <a class="chip green" href="http://go/gsoplaybook" target="_blank">📈 Metrics, Performance &amp; Career Growth</a>
+        </div>
+      </div>
+
+      <!-- ── COMMUNICATION CHANNELS ── -->
+      <div id="w1-comms" class="block-label">Team Communication Channels</div>
+
+      <div class="callout yellow">
+        <span class="callout-icon">⚠️</span>
+        <span>Make sure you are added to all team meetings, Slack channels, and email groups. If a channel below is locked (private), please contact <a href="#" class="il">Kamilla Schou Warr</a> — she will invite you in.</span>
+      </div>
+
+      <div class="card">
+        <h4>Emails / Google Groups</h4>
+        <ul>
+          <li><strong>global-onboarding@squareup.com</strong> — Team group for all GSO team members and leadership</li>
+          <li><strong>apac-gso</strong> — Market-specific internal group for AU and Japan</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>APAC GSO Slack Channels</h4>
+        <p style="font-size:13px;color:var(--sq-muted);margin-bottom:12px;">Leave any channels that aren't creating value for you at the end of month 1.</p>
+        <div class="channel-tags">
+          <span class="channel-tag"><span>#</span>au-samps-gso</span>
+          <span class="channel-tag"><span>#</span>au-growth-product-updates</span>
+          <span class="channel-tag"><span>#</span>au-partners</span>
+          <span class="channel-tag"><span>#</span>au-gso-samps-pmm</span>
+          <span class="channel-tag"><span>#</span>au-rst-pss-gso</span>
+          <span class="channel-tag"><span>#</span>au-samps</span>
+          <span class="channel-tag"><span>#</span>au-sales-sps-am</span>
+          <span class="channel-tag"><span>#</span>australian_sellers</span>
+          <span class="channel-tag"><span>#</span>au-squares</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>AU 3P Onsite Channels</h4>
+        <ul>
+          <li><strong>#techpantry_square_dispatch_request</strong> — Dispatch channel to request TechPantry technician ($1M+)</li>
+          <li><strong>#techpantry_square_onsite_help</strong> — Help channel for TechPantry to request help from GSO while onsite</li>
+          <li><strong>#oneworldrental_au_square_dispatch</strong> — Dispatch channel to request AU OneWorldRental technician (Sub $1M)</li>
+          <li><strong>#oneworldrental_au_square_onsite-help</strong> — Help channel for OneWorldRental to request help from AU GSO while onsite</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>GSO Specific Channels</h4>
+        <ul>
+          <li><strong>#prof-serv-private</strong> — Internal team channel for reminders, troubleshooting, announcements</li>
+          <li><strong>#growth-professional-services</strong> — All things GPS org: Monday leadership musings, Friday kudos, org and strategy updates, around the Block celebrations</li>
+          <li><strong>#gps-deal-strategy</strong> — Ask all deal strategy and product questions (private to GPS team)</li>
+          <li><strong>#gps-restaurants-audience</strong> — F&amp;B industry-specific insights, updates, and best practices (private)</li>
+          <li><strong>#gps-retail-audience</strong> — Retail industry-specific insights, updates, and best practices (private)</li>
+          <li><strong>#gps-services-audience</strong> — Services industry-specific insights, updates, and best practices (private)</li>
+          <li><strong>#gso-bpo</strong> — Private channel to escalate urgent tasks directly to the BPO team</li>
+          <li><strong>#itsupport</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Key Partner Specific Channels</h4>
+        <div class="channel-tags">
+          <span class="channel-tag"><span>#</span>deliverect-square</span>
+          <span class="channel-tag"><span>#</span>doshii-square</span>
+          <span class="channel-tag"><span>#</span>bigcommerce-square</span>
+          <span class="channel-tag"><span>#</span>grayza-square</span>
+          <span class="channel-tag"><span>#</span>partner-eng</span>
+          <span class="channel-tag"><span>#</span>skuiq-square</span>
+          <span class="channel-tag"><span>#</span>restokexsquare</span>
+          <span class="channel-tag"><span>#</span>square-mr-yum</span>
+          <span class="channel-tag"><span>#</span>woo-square-external</span>
+          <span class="channel-tag"><span>#</span>xero-square</span>
+        </div>
+      </div>
+
+      <!-- ── RECURRING MEETINGS ── -->
+      <div id="w1-meetings" class="block-label">Recurring GSO Meetings</div>
+      <div class="card">
+        <ul>
+          <li>
+            <strong>GSO All Hands</strong> — Quarterly &nbsp;·&nbsp; <a href="#" class="il">View past recordings</a>
+          </li>
+          <li>
+            <strong>APAC Weekly</strong> — Bi-weekly Fridays, 10:00–10:45am AEDT &nbsp;·&nbsp; <a href="#" class="il">Kamilla Schou Warr</a> will invite you
+          </li>
+          <li>
+            <strong>APAC Stand-ups</strong> — Every Monday 9:00–9:20am &nbsp;·&nbsp; <a href="#" class="il">Kamilla Schou Warr</a> will invite you
+          </li>
+        </ul>
+      </div>
+
+      <!-- ── MEET YOUR TEAM ── -->
+      <div id="w1-team" class="block-label">GSO — Meet Your Team</div>
+      <div class="callout green">
+        <span class="callout-icon">👋</span>
+        <span>Make sure you set up time to meet 1:1 with all of your new team members in Australia and Japan if you haven't already!</span>
+      </div>
+      <div class="card">
+        <h4>Australia</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0a0a0a;border:1.5px solid #0a0a0a;border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0a0a0a;flex-shrink:0;">KS</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:#ffffff;">Kamilla Schou Warr</div><div style="font-size:12px;color:rgba(255,255,255,0.5);">Melbourne</div></div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#00CC65;background:rgba(0,204,101,0.15);padding:3px 9px;border-radius:99px;white-space:nowrap;">👑 Team Lead</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#f0fdf6;border:1.5px solid #00CC65;border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">KB</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Kristian Bojsen-Moller</div><div style="font-size:12px;color:var(--sq-muted);">Melbourne</div></div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#009e4f;background:#00CC6520;padding:3px 9px;border-radius:99px;white-space:nowrap;">⭐ Your Sidekick</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">MC</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Macarena Castillo</div><div style="font-size:12px;color:var(--sq-muted);">Melbourne</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">CB</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Chandreyee Bose</div><div style="font-size:12px;color:var(--sq-muted);">Melbourne</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">JS</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Josh Stoffels</div><div style="font-size:12px;color:var(--sq-muted);">Melbourne</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">BB</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Ben Braun</div><div style="font-size:12px;color:var(--sq-muted);">Sydney</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">JA</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Jamahl</div><div style="font-size:12px;color:var(--sq-muted);">Canberra</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:#00CC65;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">MF</div>
+            <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Meri Fakraufon</div><div style="font-size:12px;color:var(--sq-muted);">Brisbane</div></div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--sq-muted);background:var(--sq-border);padding:3px 9px;border-radius:99px;white-space:nowrap;">Vendor Manager</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:0;">
+        <h4>Japan 🇯🇵</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--sq-black);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">TK</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Takao Kinjo</div><div style="font-size:12px;color:var(--sq-muted);">Tokyo</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--sq-black);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">MA</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);">Misho Arai</div><div style="font-size:12px;color:var(--sq-muted);">Tokyo</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:var(--sq-black);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;flex-shrink:0;">MH</div>
+            <div><div style="font-size:14px;font-weight:600;color:var(--sq-black);"><a href="mailto:maryh@squareup.com" style="color:var(--sq-black);text-decoration:none;">maryh@squareup.com</a></div><div style="font-size:12px;color:var(--sq-muted);">Tokyo</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GSO TOOLING ── -->
+      <div id="w1-tooling" class="block-label">GSO Tooling</div>
+      <div class="callout blue">
+        <span class="callout-icon">ℹ️</span>
+        <span>This section covers the fundamental tools, platforms, and systems every new team member must set up in Week 1. These are critical for communication, scheduling, documentation, and daily operations.</span>
+      </div>
+
+      <!-- Chrome Extensions -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#fff3e0;">🌐</div>
+          <h4>Chrome Extensions</h4>
+        </div>
+        <div class="tool-card-body">
+          <ul>
+            <li><strong>ChiliPiper</strong> — Booking platform for all seller-facing meetings</li>
+            <li><strong>Text Blaze</strong> — Improves typing efficiency and standardization</li>
+            <li><strong>Highspot</strong> — Internal content management and sharing platform</li>
+            <li><strong>go/links</strong> — Internal URL shortening system</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Registry Roles -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🔑</div>
+          <h4>Registry Roles</h4>
+          <a class="tool-go" href="http://go/registry" target="_blank">go/registry</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Registry is the internal system that manages access to various internal and external systems. Your access is determined by your roles — some are pre-set, others expire and must be re-requested regularly. Registry roles are needed for tools like Looker and Regulator.</p>
+          <p>Visit <a href="http://go/registry" target="_blank">go/registry</a> and request access for the following roles:</p>
+          <ul>
+            <li><strong>Professional Services Team</strong></li>
+            <li>Team Business - Australia</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ChiliPiper -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#fce4ec;">🌶️</div>
+          <h4>ChiliPiper</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>Chili Piper is a booking tool that integrates with calendars, allowing sellers to schedule training sessions with Implementation Specialists. It streamlines scheduling, automates emails, and creates DSAs automatically — saving time and improving efficiency. All Implementation Specialists use ChiliPiper for all seller-facing meetings. The tool has built-in buffers, so you should not manually add future blocks to your calendar.</p>
+          <p><strong>ChiliPiper Automations for GSO:</strong></p>
+          <ul>
+            <li><strong>Kickoff Call Duration:</strong> 30-minute calls with a 30-minute follow-up buffer. Consult your lead, <strong>Kamilla Schou Warr</strong>, if more time is consistently needed.</li>
+            <li><strong>Scheduling Follow-Ups:</strong> Book all follow-up meetings through ChiliPiper during the Kickoff call. Pre-set buffer times are built in — do not add manual calendar blocks.</li>
+            <li><strong>Booking Link:</strong> Sync your ChiliPiper link with Google Calendar to display available times. Suggest specific dates only when necessary (e.g., international sellers or outside normal hours).</li>
+          </ul>
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank">⚙️ ChiliPiper Account Setup</a>
+            <a class="chip" href="#" target="_blank">🎓 ChiliPiper Training (Live)</a>
+            <a class="chip" href="#" target="_blank">📖 ChiliPiper Training (Self-Guided)</a>
+          </div>
+          <div class="callout yellow" style="margin-top:14px;margin-bottom:0;">
+            <span class="callout-icon">📌</span>
+            <span>For ChiliPiper setup support, work with <a href="#" class="il">Macarena Castillo</a>. Required to be in use by <strong>7 April 2025</strong>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salesforce -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e3f2fd;">☁️</div>
+          <h4>Salesforce</h4>
+          <a class="tool-go" href="http://go/salesforce" target="_blank">go/salesforce</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Salesforce is the CRM used by the entire Revenue team at Square. A seller account has various levels depending on construction: <strong>Parent Account → Account → Opportunity → Deal Support Request</strong>. All GSO work is handled via Deal Support Requests (DSRs).</p>
+          <p>You should have automatic access. If not, follow these steps:</p>
+          <ul>
+            <li><strong>Submit a Ticket:</strong> Request access via <a href="#" target="_blank">Block's IT Support Portal</a>. Mention your role and why Salesforce access is required.</li>
+            <li><strong>Processing Time:</strong> Provisioning may take up to 24 hours. IT will notify you once your account is ready.</li>
+            <li><strong>Verify Access:</strong> Log into <a href="http://go/salesforce" target="_blank">go/salesforce</a> and confirm you can access the required features.</li>
+            <li><strong>Follow Up:</strong> If you encounter issues or need specific permissions, follow up with IT — they may ask for a teammate's profile to clone from.</li>
+          </ul>
+          <div class="callout green" style="margin-top:14px;margin-bottom:0;">
+            <span class="callout-icon">💡</span>
+            <span>Before taking escalations, you'll need to create filters to manage your queue. Let <a href="#" class="il">Kamilla Schou Warr</a> know when you're ready and she'll guide you through the required steps.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendars -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#f3e5f5;">📅</div>
+          <h4>Calendars &amp; PTO Management</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>All leave, PTO/FTO, and sick leave must be added to <strong>Workday</strong> in accordance with the <a href="#" target="_blank">Employee Handbook</a> specific to your region (local laws apply).</p>
+          <ul>
+            <li><strong>PTO Submission:</strong> Submit at least <strong>1 week in advance</strong> for ≤3 business days; at least <strong>2 weeks in advance</strong> for 4+ business days. Approval is not guaranteed.</li>
+            <li>Book all PTO/FTO via Workday before it starts. Block your calendar using "Out of Office" — set to decline new and existing meetings.</li>
+            <li>Two days before your PTO, coordinate with your lead, <strong>Kamilla Schou Warr</strong>, to assign deal coverage using <a href="http://go/gsopto" target="_blank">go/gsopto</a>. Pro tip: create a go/link shortcut to add to your Slack and Calendar.</li>
+            <li><strong>Sick leave:</strong> Update your calendar and file in Workday as soon as possible. Add to the GSO shared <a href="#" target="_blank">PTO calendar</a>.</li>
+          </ul>
+          <div class="chip-row">
+            <a class="chip" href="http://go/gsopto" target="_blank">📋 go/gsopto (PTO Template)</a>
+            <a class="chip" href="#" target="_blank">📅 AU GSO PTO Calendar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulator -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🛡️</div>
+          <h4>Regulator</h4>
+          <a class="tool-go" href="http://go/regulator" target="_blank">go/regulator</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Regulator is Square's main platform for access and administration of Square accounts. Visit <a href="http://go/regulatoraccess" target="_blank">go/regulatoraccess</a> for guidance on gaining access. If you can't access Regulator, file a ticket via <a href="#" target="_blank">this link</a> to request access.</p>
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank">🎓 Accessing Regulator (Course)</a>
+            <a class="chip" href="#" target="_blank">📖 GSO Regulator Training (Course)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue.io -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e3f2fd;">🎙️</div>
+          <h4>Revenue.io</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>Revenue.io is our VoIP tool for calling/receiving calls from sellers without using your personal number, and our recording and transcription tool for seller-facing training sessions. The platform's AI-powered analytics help teams track talk-time ratios, competitor mentions, pricing discussions, and enables managers to provide targeted coaching.</p>
+          <p><strong>You should always use Revenue.io to help write seller emails and chatter updates.</strong></p>
+          <ul>
+            <li><strong>Outbound calls/texts:</strong> Follow the setup guide <a href="#" target="_blank">here</a>.</li>
+            <li><strong>Google Call Recordings:</strong> Connect your Google account to Revenue.io (<a href="#" target="_blank">Connect Gmail to Revenue.io</a> — ~3 minutes).</li>
+          </ul>
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank">🤝 Using Meeting Assistant with Google Meet</a>
+            <a class="chip" href="#" target="_blank">🎛️ Managing Meeting Assistant Live</a>
+            <a class="chip" href="#" target="_blank">📩 Manually Inviting Meeting Assistant</a>
+            <a class="chip" href="#" target="_blank">📊 Analytics Page (bookmark this)</a>
+          </div>
+          <div class="callout blue" style="margin-top:14px;margin-bottom:0;">
+            <span class="callout-icon">ℹ️</span>
+            <span>If you have a company phone, you don't need Revenue.io for calls. Most seller interactions will be via Google Meet, which is captured once you set up the Rev.io ↔ Google connection above.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Android Emulator -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">📱</div>
+          <h4>Android Emulator</h4>
+        </div>
+        <div class="tool-card-body">
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank">📋 Android Emulator Usage Steps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Looker -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#fff8e1;">📊</div>
+          <h4>Looker</h4>
+          <a class="tool-go" href="http://go/looker" target="_blank">go/looker</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Looker is Square's primary business intelligence platform. It monitors real-time transaction volumes, merchant health, product performance, GPV, merchant onboarding rates, risk indicators, and customer support metrics. Teams use it for data-driven decisions — from analyzing sales patterns to monitoring fraud and support resolution times.</p>
+          <p><strong>Key APAC GSO Dashboards:</strong></p>
+          <div class="dashboard-list">
+            <a class="dashboard-item" href="https://square.cloud.looker.com/login" target="_blank"><span class="di-icon">📊</span> go/gsogoaling</a>
+            <a class="dashboard-item" href="https://blockcell.sqprod.co/sites/gso-rep-dashboard/" target="_blank"><span class="di-icon">📊</span> GSO Rep Dashboard</a>
+            <a class="dashboard-item" href="#" target="_blank"><span class="di-icon">📈</span> AU GSO Queue</a>
+            <a class="dashboard-item" href="#" target="_blank"><span class="di-icon">📈</span> APAC Active DSRs with BPO DSRs</a>
+            <a class="dashboard-item" href="#" target="_blank"><span class="di-icon">📈</span> APAC GSO</a>
+            <a class="dashboard-item" href="#" target="_blank"><span class="di-icon">📈</span> AU GSO DB</a>
+            <a class="dashboard-item" href="#" target="_blank"><span class="di-icon">📈</span> GSO Overview V2</a>
+            <a class="dashboard-item" href="http://go/gsoorgmetrics" target="_blank"><span class="di-icon">📈</span> go/gsoorgmetrics</a>
+            <a class="dashboard-item" href="#" target="_blank"><span class="di-icon">📈</span> BPO Tracking</a>
+            <a class="dashboard-item" href="http://go/gsoroe" target="_blank"><span class="di-icon">📈</span> go/gsoroe</a>
+            <a class="dashboard-item" href="http://go/stratpmroe" target="_blank"><span class="di-icon">📈</span> go/stratpmroe</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Microsoft Office -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e3f2fd;">💼</div>
+          <h4>Microsoft Office</h4>
+          <a class="tool-go" href="http://go/it" target="_blank">go/it</a>
+        </div>
+        <div class="tool-card-body">
+          <ul>
+            <li>Navigate to <a href="http://go/it" target="_blank">go/it</a> → choose "Other" → "Software Request" → submit a ticket requesting the <strong>Microsoft 365 License</strong>.</li>
+            <li>Once granted, log in at <a href="https://portal.office.com" target="_blank">portal.office.com</a>. Set a new password on first login.</li>
+            <li>Click "Install Office apps" (top right) to download the installer.</li>
+            <li>On first launch of any Office app, sign in with your Microsoft account to activate.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Email Configurations -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#fce4ec;">✉️</div>
+          <h4>Email Configurations</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>Log into your Square email, click the cogwheel (top right), and select <strong>"See all settings"</strong>. Under <strong>"Signature"</strong>, paste the following format:</p>
+          <div style="background:var(--sq-bg);border:1.5px solid var(--sq-border);border-radius:8px;padding:14px 16px;margin:12px 0;font-size:13.5px;color:var(--sq-mid);font-style:italic;">
+            Your Name | Implementation Specialist | youremail@squareup.com
+          </div>
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank">📋 Email Best Practices &amp; Filters</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Go Links -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🔗</div>
+          <h4>Go Links</h4>
+          <a class="tool-go" href="http://go/go" target="_blank">go/go</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Go links are Square's internal URL shortening system — quick, memorable shortcuts to frequently accessed company resources (e.g., <code style="background:var(--sq-bg);padding:1px 5px;border-radius:3px;font-size:12px;">go/slack</code> takes you directly to Square's Slack). Employees can create and manage their own Go links via the <a href="http://go/go" target="_blank">go/go</a> portal, and browse a searchable directory of all available links company-wide.</p>
+        </div>
+      </div>
+
+      <!-- AI GROUP DIVIDER -->
+      <div style="display:flex;align-items:center;gap:10px;margin:28px 0 14px;">
+        <div style="display:flex;align-items:center;gap:8px;background:#0a0a0a;color:#00CC65;font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;padding:5px 13px;border-radius:99px;white-space:nowrap;">🤖 AI &amp; Productivity Tools</div>
+        <div style="flex:1;height:1px;background:#e8e8e8;"></div>
+      </div>
+
+      <!-- Gong -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#f3e5f5;">🔔</div>
+          <h4>Gong <span style="font-size:11px;font-weight:500;color:var(--sq-muted);margin-left:6px;">Legacy</span></h4>
+        </div>
+        <div class="tool-card-body">
+          <p>Gong was Square's conversation intelligence platform used until 2025 to automatically record, transcribe, and analyse customer interactions (sales calls, demos, customer success meetings). It has since been replaced by <strong>Revenue.io</strong>. Access to previous call recordings for learning and training purposes is being created through the GTM Team.</p>
+        </div>
+      </div>
+
+      <!-- Goose -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🪿</div>
+          <h4>Goose</h4>
+          <a class="tool-go" href="http://go/getgoose" target="_blank">go/getgoose</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Goose is an open-source AI assistant developed by Block (the parent company of Square, CashApp, and Tidal) that can be extended with various capabilities through a system of extensions — from computer automation and file management to web searches and Google Drive interactions.</p>
+          <p>Check out <a href="#" target="_blank">this library</a> of examples from Technical Project Managers on how they use Goose to automate both technical and non-technical tasks.</p>
+        </div>
+      </div>
+
+      <!-- ChatGPT -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🤖</div>
+          <h4>ChatGPT</h4>
+          <a class="tool-go" href="http://go/chatgpt" target="_blank">go/chatgpt</a>
+        </div>
+        <div class="tool-card-body">
+          <p>ChatGPT is an AI language model by OpenAI for conversational dialogue, writing, analysis, and problem-solving. As a GSO rep, you have an <strong>enterprise license</strong> to ChatGPT — access it at <a href="http://go/chatgpt" target="_blank">go/chatgpt</a>.</p>
+          <p>To get the most value: be clear and specific in your prompts, provide relevant context, and break down complex requests into smaller parts. Always verify critical information from authoritative sources.</p>
+        </div>
+      </div>
+
+      <!-- Claude -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#f0edff;">🟠</div>
+          <h4>Claude</h4>
+          <a class="tool-go" href="https://claude.ai" target="_blank">claude.ai</a>
+        </div>
+        <div class="tool-card-body">
+          <p>Claude is Anthropic's AI assistant and a powerful tool for GSO reps. It excels at long-form reasoning, drafting nuanced seller-facing communications, synthesising information from call transcripts, and creating reusable templates and documentation. Unlike a simple chatbot, Claude is particularly strong when given detailed context — so the more you explain your situation, the better the output.</p>
+          <p><strong>How GSO reps use Claude day-to-day:</strong></p>
+          <ul>
+            <li>Drafting and refining seller-facing emails, follow-ups, and training summaries</li>
+            <li>Summarising Revenue.io call transcripts into concise chatter updates or next-step emails</li>
+            <li>Researching seller questions about Square products, integrations, and partner tools</li>
+            <li>Creating onboarding templates, call agendas, and DSR documentation</li>
+            <li>Reviewing and improving written communications for clarity and tone</li>
+            <li>Brainstorming solutions to unusual seller scenarios before escalating</li>
+          </ul>
+          <p><strong>Tips for getting the best results:</strong></p>
+          <ul>
+            <li><strong>Be specific:</strong> Include your role, what the seller does, and what outcome you need — e.g. "I'm a Square Onboarding Specialist. Draft a follow-up email for a restaurant seller who missed their kickoff call."</li>
+            <li><strong>Paste in context:</strong> Drop in a call transcript, a seller's email, or a case note and ask Claude to summarise or act on it.</li>
+            <li><strong>Iterate:</strong> Ask Claude to revise — "make this shorter", "make the tone more friendly", "add a clear call to action".</li>
+            <li><strong>Use it to check your work:</strong> Paste a draft email and ask "Does this email clearly explain next steps? What's missing?"</li>
+            <li><strong>Never share sensitive seller PII</strong> (full SSN, card details, etc.) in any AI tool — summarise or anonymise where needed.</li>
+          </ul>
+          <div class="callout green" style="margin-top:14px;margin-bottom:14px;">
+            <span class="callout-icon">💡</span>
+            <span>New to AI tools? Start with something low-stakes — paste in a recent email you sent and ask Claude to suggest improvements. You'll quickly develop a feel for how to get the most out of it.</span>
+          </div>
+          <div class="chip-row">
+            <a class="chip" href="https://claude.ai" target="_blank">🟠 Open Claude</a>
+            <a class="chip" href="https://docs.claude.ai/en/docs/build-with-claude/prompt-engineering/overview" target="_blank">📖 Prompting Best Practices</a>
+            <a class="chip" href="https://support.claude.ai" target="_blank">🛠️ Claude Support</a>
+            <a class="chip" href="https://docs.claude.ai" target="_blank">📚 Claude Documentation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Square Test Account -->
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🧪</div>
+          <h4>Square Test Account</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>Navigate to <a href="https://squareup.com/signup" target="_blank">squareup.com/signup</a> and create an account using your work email with <strong>+test</strong> appended — e.g., <code style="background:var(--sq-bg);padding:1px 5px;border-radius:3px;font-size:12px;">youremail+test@squareup.com</code>.</p>
+          <p>Any account created with a squareup.com email is whitelisted from subscription charges (but not credit card processing fees). Best to run transactions as cash, or refund any card transactions. Create the account with your personal information (including your SSN) to enable credit card processing.</p>
+          <p>You will use this account for product training, demos, and testing. Set it up with the following products:</p>
+          <div class="chip-row">
+            <span class="chip">RTL+</span>
+            <span class="chip">RST+</span>
+            <span class="chip">Appointments+</span>
+            <span class="chip">Marketing</span>
+            <span class="chip">Loyalty</span>
+            <span class="chip">Square Online</span>
+          </div>
+          <div class="callout green" style="margin-top:14px;margin-bottom:0;">
+            <span class="callout-icon">✅</span>
+            <span>As long as you use your squareup.com email address, you should not be charged for subscriptions!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CHECKPOINT W1 ── -->
+      <div id="week1-checkpoint" style="scroll-margin-top:130px">
+        <div class="block-label">End of Week 1 Checkpoint</div>
+        <div class="callout green">
+          <span class="callout-icon">✅</span>
+          <span>Check off each item as you complete it. Your overall progress is tracked in the bar above.</span>
+        </div>
+        <div class="checklist-wrap">
+          <div class="checklist-head">
+            Week 1 Milestones
+            <span class="count-badge" id="w1-count">0 / 31</span>
+          </div>
+
+          <!-- GROUP: People & Orientation -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🤝 People &amp; Orientation</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have met with my Sidekick, Kristian Bojsen-Moller</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have met with my lead, Kamilla Schou Warr</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have scheduled 1:1s with all of my team members</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">Kamilla Schou Warr has set up regular 1:1s and introduced me to career development and continuous feedback at Square</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how GSO is structured and what our mission is</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have been added to New Hire training session</div><div class="row-sub">If not yet added, please let Kamilla Schou Warr know</div></div>
+          </div>
+
+          <!-- GROUP: Documents & Knowledge -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">📋 Documents &amp; Knowledge</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have read through the Week 1 documents and identified any questions, comments, or concerns</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have read through the GSO Playbook</div><div class="row-sub"><a href="http://go/gsoplaybook" target="_blank" style="color:var(--sq-blue);font-weight:500;">go/gsoplaybook</a> — bookmark this page</div></div>
+          </div>
+
+          <!-- GROUP: Communications & Meetings -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">📡 Communications &amp; Meetings</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have been added to all team communication channels and meetings</div><div class="row-sub">Slack · Email groups · Team meetings · Confirmed correct with Kamilla Schou Warr (there may be a couple left to join)</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have been added to all necessary Google Groups</div><div class="row-sub">Ask Kamilla Schou Warr to add you if not already done</div></div>
+          </div>
+
+          <!-- GROUP: Hardware -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">📦 Hardware</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="row-title">My Square hardware has been ordered — check with Kamilla Schou Warr</div>
+              <div class="row-sub">
+                Stand (A-SKU-0839) · Register (A-SKU-0637) · McPrint30 (MCP30-BK) · Barcode Scanner (SCMOLS2208SR20007) · Terminal (A-SKU-0566) · Terminal Paper (T5714) · Kiosk Stand (A-SKU-0846) · Android Tablet for KDS (SM-X210NZAAXSA) · R12 (A-SKU-0797) · Gift Card Starter Pack (A-SKU-0092) · Team Member Badges (911605827)
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP: Tools & Access -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🛠️ Tools &amp; Access</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="row-title">I have set up (or filed a JIRA for access to) all required tools and extensions</div>
+              <div class="row-sub">Salesforce · TextBlaze (with Premium access + APAC folder) · ChiliPiper · Highspot · Looker · Revenue.io · Registry Roles · Slack · Microsoft Office · Go-links · Goose · ChatGPT Enterprise</div>
+            </div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I know how to file a JIRA for access to various systems</div><div class="row-sub">via <a href="http://go/it" target="_blank" style="color:var(--sq-blue);font-weight:500;">go/it</a></div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I know how to file a JIRA for bugs</div></div>
+          </div>
+
+          <!-- GROUP: Account Setup -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🧪 Account &amp; Profile Setup</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have set up a Square Test Account and explored the dashboard and POS on my iPad/register</div><div class="row-sub">Sign up at squareup.com/signup using youremail+test@squareup.com</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have started building a few Menus in my test account</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have configured my email signature</div><div class="row-sub">Format: Your Name | Implementation Specialist | youremail@squareup.com</div></div>
+          </div>
+
+          <!-- GROUP: Training -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">📚 Training</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand the different reasons for packages and types of packages across Sales and AM</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have watched Project Management Training Part 1</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have watched Project Management Training Part 2</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have watched Project Management Training Part 3</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have discussed best practices for each Package with Kristian Bojsen-Moller</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have discussed best practices for follow-up after each customer touchpoint with Kristian Bojsen-Moller</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="row-title">I have shadowed Kristian Bojsen-Moller's processes at least 2×</div>
+              <div class="row-sub">Salesforce day-to-day &amp; managing DSR pipeline · Follow-up after a seller call (email + Salesforce admin) · Follow-up with a seller who has not responded + Salesforce admin</div>
+            </div>
+          </div>
+
+          <!-- GROUP: Processes & Workflows -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">⚙️ Processes &amp; Workflows</div>
+
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how to log a BPO &amp; 3P Deal Support Activity request accurately on a DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how to utilise Seller Desired Go Live Date, Next Steps, and Chatter updates for Sales/AM</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how to effectively conduct seller trainings</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how to effectively manage my calendar</div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I know what to do if I am going on PTO or if I am out sick</div><div class="row-sub">Added AU GSO PTO calendar · Leave filed in Workday · Deal coverage via <a href="http://go/gsopto" target="_blank" style="color:var(--sq-blue);font-weight:500;">go/gsopto</a></div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how to find and use the GSO dashboards to track my progress towards my goals</div><div class="row-sub"><a href="http://go/gsoorgmetrics" target="_blank" style="color:var(--sq-blue);font-weight:500;">go/gsoorgmetrics</a> · <a href="http://go/gsoroe" target="_blank" style="color:var(--sq-blue);font-weight:500;">go/gsoroe</a> · <a href="http://go/looker" target="_blank" style="color:var(--sq-blue);font-weight:500;">go/looker</a></div></div>
+          </div>
+          <div class="checklist-row" data-week="1" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I am comfortable managing my own pipeline of escalations and day-to-day tasks</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WEEK 2 ─── -->
+    <section id="week2" class="week-section w2">
+      <div class="section-header">
+        <div class="week-num-block">W2</div>
+        <div class="section-header-text">
+          <h2>Cross-Functional Partners</h2>
+          <p>Build relationships with the key teams you'll work with every day</p>
+        </div>
+      </div>
+
+      <!-- INTRO -->
+      <div class="intro-callout">
+        <p>Please spend your second week at Square identifying who you will be working with in this role and starting to introduce yourself and build relationships with key cross-functional partners. This week will be reverse shadow and shadow heavy.</p>
+      </div>
+
+      <!-- WORKING WITH STAKEHOLDERS -->
+      <div id="w2-stakeholders" class="block-label">Working with Stakeholders</div>
+      <div class="card">
+        <p>This section outlines best practices and procedures for partnering with common external stakeholders like BPO, 3P installation partners, SAMPS, PMMs and SAM partners. GSO works with a number of cross-functional teams day-to-day — here are the best practices for communicating and collaborating across teams.</p>
+      </div>
+
+      <div class="card">
+        <h4>Feedback Best Practices</h4>
+        <p>When providing feedback to cross-functional teams, keep the following in mind:</p>
+        <ul>
+          <li>
+            <strong>Share it in the right forums.</strong> We're fortunate to have direct lines of communication with our product teams through syncs, docs, etc. These are the best places to share direct feedback. Unless asked, avoid sharing general feedback in public forums that don't allow you to provide context.
+          </li>
+          <li>
+            <strong>Know your audience.</strong> When putting together feedback, always think about who is your audience and what are their priorities — anchor your feedback with these things in mind.
+          </li>
+          <li>
+            <strong>Use data.</strong> Anecdotal feedback is important and valuable but it usually won't help move the needle. If you want to make a real impact, include data such as PRs, GPV impact, seller quotes &amp; stories, etc.
+          </li>
+          <li>
+            <strong>Document, document, document.</strong> Sharing feedback in meetings is great, but if there's something you're extremely passionate about or a feature you know would make a huge impact, write it down. Square loves docs! When putting together something like this, think about the W's (and H):
+            <ul>
+              <li><strong>What</strong> am I asking for?</li>
+              <li><strong>Who</strong> are the people that need to be involved?</li>
+              <li><strong>Why</strong> is this important? What impact would this change have? What impact would NOT making this change have? <em>(use data!)</em></li>
+              <li><strong>How</strong> will this change be made? What steps need to be taken?</li>
+            </ul>
+          </li>
+        </ul>
+        <div class="callout green" style="margin-top:14px;margin-bottom:0;">
+          <span class="callout-icon">💡</span>
+          <span>Documentation also allows you to follow up and track the impact you had on making a change over time.</span>
+        </div>
+      </div>
+
+      <!-- BPO -->
+      <div id="w2-bpo" class="block-label">BPO</div>
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#f3e5f5;">🏢</div>
+          <h4>BPO — Business Process Outsourcing</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>The GSO BPO team completes all data migrations on behalf of GSO Implementation Specialists. The document below details how to submit a task to be completed by the BPO team. Much of this is also detailed under <strong>Week 2: Task Services: Step-by-step instructions</strong>.</p>
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank">📄 BPO Submission Guide</a>
+            <a class="chip" href="#" target="_blank">📋 Task Services: Step-by-step Instructions</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3P -->
+      <div id="w2-3p" class="block-label">3P Networking / Onsite Partners</div>
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div class="tool-icon" style="background:#e8f5e9;">🔧</div>
+          <h4>3P Onsite Partners</h4>
+        </div>
+        <div class="tool-card-body">
+          <p>GSO uses 3P Onsite Partners to assist sellers with in-person hardware set up and staff training. If a seller requires an Onsite package, please follow the guide outlined in the GSO Playbook under <strong>Partnerships</strong>.</p>
+          <div class="chip-row">
+            <a class="chip" href="http://go/gsoplaybook" target="_blank">📖 GSO Playbook — Partnerships</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAMPS -->
+      <div id="w2-samps" class="block-label">SAMPS — Sales &amp; Account Management Product Specialist</div>
+      <div class="card">
+        <h4>Who they are</h4>
+        <p>The Sales &amp; Account Management Product Specialist team serves as the technical bridge between Square's product teams and the sales/account management organisations in Australia, providing deep product expertise across Square's vertical solutions.</p>
+      </div>
+      <div class="card-grid-2">
+        <div class="card">
+          <h4>When to engage</h4>
+          <ul>
+            <li>Complex technical requirements</li>
+            <li>Multi-vertical solution design</li>
+            <li>Product demoing</li>
+            <li>Technical validation and strategic guidance</li>
+          </ul>
+          <p style="margin-top:8px;font-size:13px;color:var(--sq-muted);">Best engaged <strong>early in the sales process</strong>.</p>
+        </div>
+        <div class="card">
+          <h4>How to collaborate effectively</h4>
+          <ul>
+            <li>Provide clear context and documentation ahead of meetings</li>
+            <li>Schedule technical discovery calls early</li>
+            <li>Maintain open communication channels for updates and feedback</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SAM -->
+      <div id="w2-sam" class="block-label">SAM — Sales &amp; Account Management</div>
+      <div class="card">
+        <h4>Partnership Overview</h4>
+        <p>The Global Seller Onboarding (GSO) team works closely with the Sales and Account Management teams in Australia to ensure seamless implementation and activation of accounts. The primary objective is to provide an exceptional onboarding experience, thereby accelerating the sales cycle and supporting international expansion efforts.</p>
+      </div>
+      <div class="card-grid-2">
+        <div class="card">
+          <h4>What GSO brings</h4>
+          <ul>
+            <li>Deep product and industry knowledge</li>
+            <li>Assistance in the final stages of the sales funnel</li>
+            <li>Project management and stakeholder communication</li>
+            <li>Identifying potential obstacles during onboarding</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>What GSO offers SAM</h4>
+          <ul>
+            <li>Task support and optimisation calls</li>
+            <li>Premium packages with comprehensive onboarding &amp; training</li>
+            <li>Scoping, setup, and training for each seller's unique needs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout blue">
+        <span class="callout-icon">💡</span>
+        <span>The SAM partnership is most effective when there's <strong>early engagement during the sales process</strong> and clear communication of technical requirements from the outset.</span>
+      </div>
+
+      <!-- CHECKPOINT W2 -->
+      <div id="week2-checkpoint" style="scroll-margin-top:130px">
+        <div class="block-label">End of Week 2 Checkpoint</div>
+        <div class="callout green">
+          <span class="callout-icon">✅</span>
+          <span>Check off each item as you complete it. Your overall progress is tracked in the bar above.</span>
+        </div>
+        <div class="checklist-wrap">
+          <div class="checklist-head">
+            Week 2 Milestones
+            <span class="count-badge" id="w2-count">0 / 10</span>
+          </div>
+
+          <!-- GROUP: Relationships -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🤝 Relationships</div>
+
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have introduced myself to my skip lead, <strong>Matt Hofer</strong></div><div class="row-sub">US-based — schedule for your morning to align with US timezone</div></div>
+          </div>
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I am familiar with who I can reach out to for support cross-functionally</div></div>
+          </div>
+
+          <!-- GROUP: Knowledge -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">📋 Knowledge</div>
+
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand how to log Seller Feedback</div></div>
+          </div>
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I understand the key partners used by AU sellers</div><div class="row-sub">You don't need to know every integration in-and-out — focus on a basic understanding and know where to find more information as you encounter partners during implementation projects</div></div>
+          </div>
+
+          <!-- GROUP: Shadow -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">👁️ Shadow Sessions</div>
+
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+              <div class="row-title">I have shadowed Kristian Bojsen-Moller on a Restaurants Premium Package end-to-end</div>
+              <div class="row-sub">
+                Consultation call · Filing DSA for BPO · Filing DSA for 3P Onsite Vendor · Dashboard Training · Menu Review Training · Online Training · POS Training · Pre go-live Training · Post go-live Training
+                <br>For all calls: note what goes well &amp; what doesn't · when are sellers most engaged? · what can you learn from these shadow sessions?
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP: Task Escalations -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);border-top:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">⚡ Task Escalations</div>
+
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Menu Build Task DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Floor Plan Build Task DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a MILO DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Gift Card Migration DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="2" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Loyalty Migration DSR</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WEEK 3 ─── -->
+    <section id="week3" class="week-section w3">
+      <div class="section-header">
+        <div class="week-num-block">W3</div>
+        <div class="section-header-text">
+          <h2>Square Bootcamp</h2>
+          <p>In-person product immersion — attendance is mandatory for the full week</p>
+        </div>
+      </div>
+
+      <!-- INTRO -->
+      <div class="intro-callout">
+        <p>Your third week at Square is a pivotal moment, dedicated entirely to an intensive, in-person <strong style="color:#00CC65;">Square Bootcamp</strong>. This mandatory experience is meticulously designed to achieve two core objectives: to comprehensively cover all product-related knowledge and to fully immerse you into the Square product ecosystem.</p>
+        <p style="margin-top:12px;"><strong style="color:#fff;">Attendance for the full week is mandatory</strong> — the content is foundational to your success in the GSO organisation. Please prepare to be fully engaged and ready to learn in a high-energy, collaborative environment.</p>
+      </div>
+
+      <!-- AGENDA -->
+      <div id="w3-agenda" class="block-label">Square Bootcamp Agenda</div>
+      <div class="card" style="border-color:#00b4a0;border-width:1.5px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <div style="width:42px;height:42px;border-radius:10px;background:#e6faf8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">✈️</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--sq-black);">In-Person Bootcamp — St Louis, Missouri</div>
+            <div style="font-size:13px;color:var(--sq-muted);margin-top:2px;">5 – 9 May 2026 &nbsp;·&nbsp; Full week attendance mandatory</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--sq-mid);line-height:1.65;">All training content will be delivered in person in St Louis. The full agenda is available via the link below — review it before you travel so you know what to expect each day.</p>
+        <div class="chip-row" style="margin-top:14px;">
+          <a class="chip green" href="#" target="_blank">📋 View Bootcamp Agenda</a>
+        </div>
+      </div>
+      <div class="callout yellow" style="margin-top:4px;">
+        <span class="callout-icon">🧳</span>
+        <span>Make sure any travel and accommodation is booked ahead of time. Reach out to <strong>Kamilla</strong> if you need any assistance with logistics before you fly out.</span>
+      </div>
+
+      <div id="week3-checkpoint" style="scroll-margin-top:130px">
+        <div class="block-label">End of Week 3 Checkpoint</div>
+        <div class="checklist-wrap">
+          <div class="checklist-head">Week 3 Milestones<span class="count-badge" id="w3-count">0 / 1</span></div>
+          <div class="checklist-row" data-week="3" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed the GSO Bootcamp and passed certification</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WEEK 4 ─── -->
+    <section id="week4" class="week-section w4">
+      <div class="section-header">
+        <div class="week-num-block">W4</div>
+        <div class="section-header-text">
+          <h2>Week 4/5 — Post Bootcamp &amp; Start Taking Escalations</h2>
+          <p>Build deep expertise across all Square verticals and start handling escalations independently</p>
+        </div>
+      </div>
+
+      <!-- INTRO -->
+      <div class="intro-callout">
+        <p>Please spend your weeks after Bootcamp building a strong baseline for product knowledge in our three main verticals: <strong style="color:#00CC65;">Food &amp; Beverage</strong>, <strong style="color:#00CC65;">Retail</strong> and <strong style="color:#00CC65;">Services</strong>, as well as our add-on products — Square Online, Loyalty, Marketing, Shifts and Invoices — to give you a strong understanding of each product and a toolkit you can revisit once you start onboarding sellers to the Square ecosystem.</p>
+      </div>
+
+      <!-- PRODUCT KNOWLEDGE -->
+      <div id="w4-products" class="block-label">Product Knowledge</div>
+      <div class="callout green" style="margin-bottom:10px;">
+        <span class="callout-icon">📚</span>
+        <span>Familiarise yourself with each vertical below — product overviews, ICPs, key resources and roadmaps are all linked. Explore the Highspot pages and participate in shadowing sessions where noted.</span>
+      </div>
+      <div class="callout yellow" style="margin-bottom:20px;">
+        <span class="callout-icon">🔥</span>
+        <span><strong>Tip:</strong> The best way to learn is to stay curious and get your hands dirty — test everything on your iPad and hardware. Shadow <strong>Kristian Bojsen-Moller</strong> and other team members to see how they onboard sellers and handle questions. Square constantly releases new features, so stay curious!</span>
+      </div>
+
+      <!-- RESTAURANTS -->
+      <div id="w4-restaurants" class="block-label" style="scroll-margin-top:130px;">🍽️ Restaurants</div>
+      <div class="card">
+        <h4>Square for Restaurants</h4>
+        <p>A cloud-based POS and operations platform built for Australian hospitality businesses — from local cafés and food trucks to full-service restaurants and multi-venue groups. Brings together in-person and online ordering, kitchen management, staff scheduling and integrated payments in one easy-to-use system.</p>
+        <p style="margin-top:8px;font-size:13px;color:var(--sq-muted);">PMM: <strong style="color:var(--sq-dark);">Hadley Boozan</strong></p>
+        <div class="chip-row">
+          <a class="chip green" href="#" target="_blank">📋 GSO Dashboard Training — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">📋 GSO Dashboard Training RST — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">📋 GSO Square for Restaurants POS Training — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">🏗️ Restaurants Implementation Structure</a>
+          <a class="chip green" href="#" target="_blank">🏗️ SPOS Implementation Structure</a>
+          <a class="chip green" href="https://squareup.com/au/en/townsquare/food-beverage-business-setup" target="_blank">📖 Set Up Your F&amp;B Business with Square (AU)</a>
+          <a class="chip green" href="#" target="_blank">⭐ Square for Restaurants Spot</a>
+        </div>
+        <div class="callout blue" style="margin-top:14px;margin-bottom:0;">
+          <span class="callout-icon">💬</span>
+          <span>For SPOS implementation guidance, reach out to <strong>Ben Braun</strong>. Note it's US-based — watch for features not yet launched in AU.</span>
+        </div>
+      </div>
+
+      <!-- RETAIL -->
+      <div id="w4-retail" class="block-label" style="scroll-margin-top:130px;">🛍️ Retail</div>
+      <div class="card">
+        <h4>Square for Retail</h4>
+        <p>A dedicated POS and inventory management solution for Australian retailers — from boutique shops and specialty stores to multi-location businesses. Offers powerful tools to manage stock, track sales, process payments and serve customers both in-store and online.</p>
+        <div class="chip-row">
+          <a class="chip green" href="#" target="_blank">📋 GSO Dashboard Training RTL — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">📋 GSO Square for Retail POS Training — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">🏗️ Retail Implementation Structure</a>
+          <a class="chip green" href="https://squareup.com/au/en/townsquare/retail-business-setup" target="_blank">📖 Set Up Your Retail Business with Square (AU)</a>
+          <a class="chip green" href="#" target="_blank">⭐ Square for Retail Spot</a>
+          <a class="chip green" href="#" target="_blank">📊 Square for Retail Internal Overview — Our Product, Sellers &amp; Roadmap</a>
+          <a class="chip green" href="#" target="_blank">🎬 Square for Retail — How to Demo</a>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div id="w4-services" class="block-label" style="scroll-margin-top:130px;">💇 Services</div>
+      <div class="card">
+        <h4>Square Appointments</h4>
+        <p>An all-in-one booking, POS and business management platform for Australian service-based businesses — hair and beauty salons, barbers, wellness professionals and other appointment-driven services. Combines online booking, calendar management, integrated payments, customer profiles and automated reminders.</p>
+        <div class="chip-row">
+          <a class="chip green" href="#" target="_blank">📋 GSO Dashboard Training Appointments — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">📋 GSO Square Appointments POS Training — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">🏗️ Appointments Implementation Structure</a>
+          <a class="chip green" href="#" target="_blank">📦 GSO Appointments Import &amp; Training Package Info</a>
+          <a class="chip green" href="#" target="_blank">⭐ Square Appointments Spot</a>
+          <a class="chip green" href="#" target="_blank">💼 Square Appointments Sales Kit</a>
+          <a class="chip green" href="#" target="_blank">👤 Services ICP</a>
+          <a class="chip green" href="#" target="_blank">🗺️ APOS Roadmap</a>
+        </div>
+      </div>
+
+      <!-- ECOMMERCE -->
+      <div id="w4-ecommerce" class="block-label" style="scroll-margin-top:130px;">🌐 Ecommerce</div>
+      <div class="card">
+        <h4>Square Online</h4>
+        <p>A flexible eCommerce solution for Australian businesses that want to sell anywhere — online, in-person or both. Enables sellers to launch a website, offer click-and-collect, accept delivery orders and streamline on-premise ordering with QR code menus and self-serve Kiosks. Designed to work seamlessly with Square's POS, ideal for both hospitality and retail.</p>
+        <div class="chip-row">
+          <a class="chip green" href="#" target="_blank">📋 GSO Square Online Training — Facilitator Guide</a>
+          <a class="chip green" href="#" target="_blank">🏗️ Square Online Implementation Structure</a>
+          <a class="chip green" href="#" target="_blank">⭐ Square Online / Ecommerce Highspot Landing Page</a>
+          <a class="chip green" href="#" target="_blank">📖 Square Online Overview</a>
+          <a class="chip green" href="#" target="_blank">🍽️ Square Online for F&amp;B</a>
+          <a class="chip green" href="#" target="_blank">📱 QR Code Ordering</a>
+          <a class="chip green" href="#" target="_blank">🖥️ Square Kiosk Learning Library</a>
+        </div>
+      </div>
+
+      <!-- STAFF -->
+      <div id="w4-staff" class="block-label" style="scroll-margin-top:130px;">👥 Staff</div>
+      <div class="card">
+        <h4>Square Staff &amp; Shifts</h4>
+        <div class="chip-row">
+          <a class="chip green" href="#" target="_blank">⭐ Square Staff Spot</a>
+          <a class="chip green" href="#" target="_blank">💲 Square Shifts Pricing</a>
+          <a class="chip green" href="#" target="_blank">📅 Set Up Team Schedules</a>
+          <a class="chip green" href="#" target="_blank">➕ Add and Manage Team Members</a>
+          <a class="chip green" href="#" target="_blank">📱 Square Team App for Team Members</a>
+        </div>
+      </div>
+
+      <!-- CUSTOMER ENGAGEMENT -->
+      <div id="w4-engagement" class="block-label" style="scroll-margin-top:130px;">💚 Customer Engagement</div>
+      <div class="card">
+        <h4>Loyalty, Marketing &amp; Customer Directory</h4>
+        <div class="chip-row">
+          <a class="chip green" href="#" target="_blank">⭐ Square Customer Engagement Spot</a>
+          <a class="chip green" href="#" target="_blank">🇦🇺 Square Customer Engagement AU Resources</a>
+          <a class="chip green" href="#" target="_blank">🎁 Get Started with Square Loyalty</a>
+          <a class="chip green" href="#" target="_blank">📣 Get Started with Square Marketing</a>
+          <a class="chip green" href="#" target="_blank">👤 Get Started with Square Customer Directory</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT FEEDBACK -->
+      <div id="w4-feedback" class="block-label" style="scroll-margin-top:130px;">📢 Product Feature Feedback — Seller Insights</div>
+      <div class="callout green" style="margin-bottom:12px;">
+        <span class="callout-icon">💡</span>
+        <span>You are not measured on how much feedback you provide — but as a rep working directly with sellers, you have the most unique position to shape the Australian Product Roadmap. Share key insights with your cross-functional partners early and often.</span>
+      </div>
+      <div class="card">
+        <p>As you onboard sellers, you'll hear first-hand what's working and what's not. Please share these insights with your cross-functional partners — GTM, product and partnerships teams rely on field feedback to prioritise the right features for AU sellers.</p>
+        <div class="chip-row">
+          <a class="chip green" href="http://go/gsoplaybook" target="_blank">📖 Internal Stakeholders — GSO Playbook</a>
+        </div>
+      </div>
+
+      <!-- PARTNERS -->
+      <div id="w4-partners" class="block-label" style="scroll-margin-top:130px;">🤝 Partners — Most Commonly Used</div>
+      <div class="callout blue" style="margin-bottom:12px;">
+        <span class="callout-icon">ℹ️</span>
+        <span>GSO may recommend or refer sellers to certain partners for integrated solutions. GSO does not directly own the setup or training of these integrations — we onboard sellers to Square only. It is good to know how key integration partners work so you know when to loop them in. Square is built on public APIs and anyone is free to develop into our platform.</span>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <p>Most vetted integrations can be found on the <strong>Square App Marketplace</strong>. To request a Partner Manager be assigned, visit <span style="font-family:monospace;font-size:13px;font-weight:600;color:var(--sq-dark);">#partner-request</span> in Slack. The ultimate source of truth for Partner Managers is <a href="http://go/partner" target="_blank" style="color:var(--sq-blue);font-weight:600;">go/partner</a>.</p>
+      </div>
+
+      <div id="week4-checkpoint" style="scroll-margin-top:130px;">
+        <div class="block-label">End of Week 4/5 Checkpoint</div>
+        <div class="checklist-wrap">
+          <div class="checklist-head">Week 4/5 Milestones — Start Taking DSRs!<span class="count-badge" id="w4-count">0 / 10</span></div>
+
+          <!-- GROUP: Getting Started -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🚀 Getting Started</div>
+
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have been added to the ChiliPiper router</div><div class="row-sub">Reach out to Kamilla for help with this</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have set up filters in Salesforce to manage my queue</div><div class="row-sub">Reach out to Kamilla for help with this</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have configured my email signature</div></div>
+          </div>
+
+          <!-- GROUP: Tools & Access -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🛠️ Tools &amp; Access</div>
+
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have access and am set up across all required tools</div><div class="row-sub">Salesforce · TextBlaze (Premium + APAC folder) · ChiliPiper · Highspot · Looker · ClickUp · Amazon Connect · Registry Roles · Microsoft Office · Go links · Gong · Goose · ChatGPT</div></div>
+          </div>
+
+          <!-- GROUP: Task Escalations -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">📋 Task Escalations — Complete at least one of each</div>
+
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Menu Build Task DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Floor Plan Build Task DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a MILO DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Gift Card Migration DSR</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a Loyalty Migration DSR</div></div>
+          </div>
+
+          <!-- GROUP: Volume Targets -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🎯 Volume Targets</div>
+
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have been assigned 10 Task DSRs &amp; 5 Plus DSRs and completed as many as possible</div><div class="row-sub">Roll any incomplete into Week 5 given seller scheduling constraints</div></div>
+          </div>
+          <div class="checklist-row" data-week="4" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed 10 Menu Builds</div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WEEK 5 ─── -->
+    <!-- ══════════════════════════════════════════ -->
+    <!-- ─── WEEK 6-10 ─── -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="week6" class="week-section w6">
+      <div class="section-header">
+        <div class="week-num-block" style="font-size:11px;">W6–10</div>
+        <div class="section-header-text">
+          <h2>Weeks 6–10 — Premium + Onsite DSRs</h2>
+          <p>Work through this section over 4 weeks — complete your Premium DSRs independently and graduate into Project Satellite</p>
+        </div>
+      </div>
+
+      <!-- INTRO -->
+      <div id="w6-intro" class="intro-callout" style="scroll-margin-top:130px;">
+        <p>This section covers <strong style="color:#00CC65;">Weeks 6 through 10</strong> of your onboarding — take your time and work through everything at a steady pace over the four weeks. Each Onboarding Specialist is assigned <strong style="color:#fff;">10 Premium + Onsite DSRs</strong> (8 Premium and 2 Onsite), to be completed by you personally and <strong style="color:#fff;">not</strong> dispatched out to partners.</p>
+        <p style="margin-top:12px;">Upon successful completion of all 10 DSRs you will <strong style="color:#00CC65;">graduate into the Project Satellite workstream</strong> — a major milestone in your GSO career.</p>
+      </div>
+
+      <!-- END-TO-END WORKFLOW -->
+      <div id="w6-workflow" class="block-label" style="scroll-margin-top:130px;">📋 Complete an End-to-End Premium Package</div>
+      <div class="callout blue" style="margin-bottom:14px;">
+        <span class="callout-icon">📖</span>
+        <span>Work through each step below using <a href="http://go/gsoplaybook" target="_blank"><strong>GSO Day-to-Day Management</strong></a> and <a href="http://go/gsoplaybook" target="_blank"><strong>GSO Step-by-Step Guides &amp; Best Practices</strong></a> from the GSO Playbook. Complete a full Restaurants FSR Product Training plan with <strong>Kristian Bojsen-Moller</strong> and make sure you have worked through every step below.</span>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">1</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Pre-consultation admin</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Prep for questions based on the DSR received. Use <strong>TextBlaze</strong> notes for pre-consultation prep and consult with <strong>Kristian Bojsen-Moller</strong> to ensure nothing is missed.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">2</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Consultation call with the seller</div>
+            <div style="font-size:13px;color:var(--sq-mid);">Conduct the consultation and capture all key details.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">3</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Post-consultation admin</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">
+              <ul style="padding-left:16px;margin-top:6px;">
+                <li style="margin-bottom:4px;">Complete DSR admin</li>
+                <li style="margin-bottom:4px;">Book all future sessions via <strong>ChiliPiper</strong></li>
+                <li style="margin-bottom:4px;">Send follow-up email to seller using <strong>Gong</strong> and <strong>TextBlaze</strong></li>
+                <li>Submit all required tasks to BPO — ensure these are completed before your planned Dashboard Training</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">4</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Pre-dashboard admin</div>
+            <div style="font-size:13px;color:var(--sq-mid);">Check status of menu and floor plan (where applicable).</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">5</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Dashboard Training</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Complete DSR admin · Send follow-up email using <strong>Gong</strong> and <strong>TextBlaze</strong>.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">6</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Menu Review Training</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Complete DSR admin · Send follow-up email using <strong>Gong</strong> and <strong>TextBlaze</strong>.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">7</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Online Training <span style="font-size:12px;font-weight:500;color:var(--sq-muted);">(if applicable)</span></div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Complete DSR admin · Send follow-up email using <strong>Gong</strong> and <strong>TextBlaze</strong>.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">8</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">POS Training</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Complete DSR admin · Send follow-up email using <strong>Gong</strong> and <strong>TextBlaze</strong>.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--sq-border);">
+          <div style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">9</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Pre Go-Live Q&amp;A</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Complete DSR admin · Send follow-up email using <strong>Gong</strong> and <strong>TextBlaze</strong>.</div>
+          </div>
+        </div>
+
+        <div style="padding:14px 20px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="width:26px;height:26px;border-radius:50%;background:#00CC65;color:#0a0a0a;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">✓</div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--sq-black);margin-bottom:4px;">Seller is Live — Go Live!</div>
+            <div style="font-size:13px;color:var(--sq-mid);line-height:1.6;">Send Go Live email with booking link to the final post go-live Q&amp;A call and mark the DSR as <strong>Implementation Completed</strong>. Complete DSR admin and send follow-up email using <strong>Gong</strong> and <strong>TextBlaze</strong>.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CHECKPOINT -->
+      <div id="week6-checkpoint" style="scroll-margin-top:130px;margin-top:32px;">
+        <div class="block-label">End of Week 6 Checkpoint</div>
+        <div class="checklist-wrap">
+          <div class="checklist-head">Week 6 Milestones<span class="count-badge" id="w6-count">0 / 5</span></div>
+
+          <!-- GROUP: Training -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🎓 Training</div>
+
+          <div class="checklist-row" data-week="6" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed a full Restaurants FSR Product Training plan with Kristian Bojsen-Moller</div><div class="row-sub">Ensure all steps in the training plan have been covered end-to-end</div></div>
+          </div>
+          <div class="checklist-row" data-week="6" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed an end-to-end Premium Package</div><div class="row-sub">All 10 workflow steps completed using GSO Day-to-Day Management &amp; Step-by-Step Guides in the Playbook</div></div>
+          </div>
+
+          <!-- GROUP: DSR Volume -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🎯 DSR Volume</div>
+
+          <div class="checklist-row" data-week="6" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have been assigned 8 Premium DSRs and 2 Onsite DSRs</div></div>
+          </div>
+          <div class="checklist-row" data-week="6" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have completed all 10 DSRs</div></div>
+          </div>
+
+          <!-- GROUP: Graduation -->
+          <div style="padding:8px 20px;background:var(--sq-bg);border-bottom:1px solid var(--sq-border);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--sq-muted);">🚀 Graduation</div>
+
+          <div class="checklist-row" data-week="6" onclick="toggleCheck(this)">
+            <div class="cb-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="row-title">I have graduated into the Project Satellite workstream</div><div class="row-sub">Congratulations — you've completed your onboarding journey! 🎉</div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const TOTAL = document.querySelectorAll('.checklist-row').length;
+  const STORAGE_KEY = 'bradley-gso-onboarding-v1';
+
+  // ── PERSIST CHECKBOX STATE ──────────────────────────────
+  function saveState() {
+    const rows = Array.from(document.querySelectorAll('.checklist-row'));
+    const state = rows.map(r => r.classList.contains('checked') ? 1 : 0);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const state = JSON.parse(saved);
+      const rows = document.querySelectorAll('.checklist-row');
+      rows.forEach((r, i) => { if (state[i]) r.classList.add('checked'); });
+    } catch(e) {}
+  }
+
+  // ── PROGRESS ────────────────────────────────────────────
+  function updateProgress() {
+    const checked = document.querySelectorAll('.checklist-row.checked').length;
+    const pct = Math.round((checked / TOTAL) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = checked + ' of ' + TOTAL + ' complete';
+    [1, 2, 3, 4, 6].forEach(w => {
+      const all  = document.querySelectorAll(`[data-week="${w}"]`);
+      const done = document.querySelectorAll(`[data-week="${w}"].checked`);
+      const badge = document.getElementById(`w${w}-count`);
+      if (badge) badge.textContent = done.length + ' / ' + all.length;
+    });
+    syncTabDone();
+  }
+
+  function toggleCheck(row) {
+    row.classList.toggle('checked');
+    saveState();
+    updateProgress();
+  }
+
+  function activatePanel(weekId) {
+    // Hide all panels
+    document.querySelectorAll('.week-section').forEach(s => s.classList.remove('panel-active'));
+    // Show selected panel
+    const panel = document.getElementById(weekId);
+    if (panel) {
+      panel.classList.add('panel-active');
+      document.querySelector('.main').scrollTop = 0;
+    }
+    // Update tab bar
+    document.querySelectorAll('.weekbar-tab').forEach(t => t.classList.remove('active'));
+    const activeTab = document.querySelector(`.weekbar-tab[href="#${weekId}"]`);
+    if (activeTab) {
+      activeTab.classList.add('active');
+      activeTab.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }
+    // Update sidebar groups
+    document.querySelectorAll('.sb-group').forEach(g => {
+      g.style.display = g.dataset.for === weekId ? 'block' : 'none';
+    });
+  }
+
+  // Intercept all sidebar sub-link clicks to scroll within .main
+  document.querySelectorAll('.sidebar-sub-link').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('http')) return; // let external links pass through
+      e.preventDefault();
+      const targetId = href.replace('#', '');
+      const target = document.getElementById(targetId);
+      const main = document.querySelector('.main');
+      if (target && main) {
+        const offset = target.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 20;
+        main.scrollTo({ top: offset, behavior: 'smooth' });
+        // Update active sub-link
+        document.querySelectorAll('.sidebar-sub-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Intercept weekbar tab clicks
+  document.querySelectorAll('.weekbar-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      e.preventDefault();
+      const weekId = tab.getAttribute('href').replace('#', '');
+      activatePanel(weekId);
+    });
+  });
+
+  function syncTabDone() {
+    [1, 2, 3, 4, 5, 6].forEach(w => {
+      const all  = document.querySelectorAll(`[data-week="${w}"]`);
+      const done = document.querySelectorAll(`[data-week="${w}"].checked`);
+      const tab  = document.querySelector(`.weekbar-tab[data-week="${w}"]`);
+      if (tab && all.length > 0) tab.classList.toggle('week-done', done.length === all.length);
+    });
+  }
+
+  // Boot: restore saved checkbox state, then show overview
+  loadState();
+  activatePanel('overview');
+  updateProgress();
+</script>
+</body>
+</html>
